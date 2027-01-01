@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+/* Colours. --brand comes from institute/institute.json (set on <html>). */
+:root {
+  --brand: var(--brand-base, #1e40af);
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --text: #0f172a;
+  --muted: #5b6b81;
+  --line: #e2e8f0;
+  --soft: #f1f5f9;
+  --ok: #15803d;
+  --warn: #b45309;
+  --bad: #b91c1c;
+  --brand-soft: color-mix(in srgb, var(--brand) 10%, var(--panel));
+  --on-brand: #ffffff;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1120;
+    --panel: #111827;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --line: #1f2937;
+    --soft: #172033;
+    --ok: #4ade80;
+    --warn: #fbbf24;
+    --bad: #f87171;
+    --brand: color-mix(in srgb, var(--brand-base, #1e40af) 55%, white);
+    --on-brand: #0b1120;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* A long title or name without spaces wraps instead of widening the page. Tables scroll instead. */
+body {
+  overflow-wrap: anywhere;
+}
+.table {
+  overflow-wrap: normal;
+}
+
+* {
+  scrollbar-width: thin;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@layer base {
+  a {
+    color: var(--brand);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 2px;
+  }
+
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* By default a fieldset is as wide as the widest table in it, so a phone page would scroll sideways. */
+  fieldset {
+    min-width: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-panel p-4 sm:p-5;
+  }
+  .btn {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-line bg-panel px-3.5 text-sm font-medium text-text no-underline transition-colors select-none hover:bg-soft disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-brand bg-brand text-on-brand hover:bg-brand hover:opacity-90;
+  }
+  .btn-danger {
+    @apply border-bad text-bad hover:bg-bad hover:text-white;
+  }
+  .btn-sm {
+    @apply min-h-8 px-2.5 text-xs;
+  }
+  .input {
+    @apply min-h-10 w-full rounded-lg border border-line bg-panel px-3 py-2 text-base text-text placeholder:text-muted sm:text-sm;
+  }
+  textarea.input {
+    @apply min-h-24 leading-relaxed;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium;
+  }
+  .hint {
+    @apply mt-1 text-xs text-muted;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full border border-line px-2 py-0.5 text-xs font-medium whitespace-nowrap;
+  }
+  .table-wrap {
+    @apply relative -mx-4 overflow-x-auto sm:mx-0;
+  }
+  .table {
+    @apply w-full border-collapse text-sm;
+  }
+  .table th {
+    @apply border-b border-line px-3 py-2 text-left text-xs font-semibold tracking-wide text-muted uppercase;
+  }
+  .table td {
+    @apply border-b border-line px-3 py-2 align-top;
+  }
+  .table tbody tr:hover {
+    @apply bg-soft;
+  }
+  .table .num {
+    @apply text-right tabular-nums whitespace-nowrap;
+  }
+  .chip {
+    @apply inline-flex min-h-9 items-center rounded-full border border-line bg-panel px-3 text-sm whitespace-nowrap text-text no-underline hover:bg-soft;
+  }
+  .chip[aria-selected="true"],
+  .chip[aria-pressed="true"],
+  .chip[aria-current="page"] {
+    @apply border-brand bg-brand text-on-brand hover:bg-brand;
+  }
+  .alert {
+    @apply rounded-lg border px-3 py-2 text-sm;
+  }
+  .alert-ok {
+    @apply border-ok text-ok;
+  }
+  .alert-bad {
+    @apply border-bad text-bad;
+  }
+  .alert-warn {
+    @apply border-warn text-warn;
+  }
+}
+
+/* Markdown from profile bios and research abstracts. Raw HTML is not allowed. */
+.md {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.md > * + * {
+  margin-top: 0.75em;
+}
+.md h1, .md h2, .md h3 {
+  font-weight: 600;
+  margin-top: 1.2em;
+}
+.md h1 { font-size: 1.25rem; }
+.md h2 { font-size: 1.125rem; }
+.md ul { list-style: disc; padding-left: 1.4em; }
+.md ol { list-style: decimal; padding-left: 1.4em; }
+.md table { border-collapse: collapse; display: block; overflow-x: auto; }
+.md th, .md td { border: 1px solid var(--line); padding: 0.3em 0.6em; }
+.md code { background: var(--soft); border-radius: 4px; padding: 0 0.3em; }
+.md blockquote { border-left: 3px solid var(--line); padding-left: 1em; color: var(--muted); }
+
+/* Printing a syllabus: only the content, every tab. */
+@media print {
+  .no-print, header, footer, nav { display: none !important; }
+  .print-all [hidden] { display: block !important; }
+  body { background: white; color: black; }
+  .card { border: none; padding: 0; }
+  a { color: black; text-decoration: none; }
+  .table td, .table th { border-color: #999; }
+  section { break-inside: avoid; }
+}

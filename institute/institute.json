@@ -1,0 +1,10 @@
+{
+  "name": "Sample Institute of Technology",
+  "shortName": "SIT ScholarFolio",
+  "description": "Faculty profiles, publications and research projects of Sample Institute of Technology.",
+  "logo": "logo.svg",
+  "themeColor": "#0f766e",
+  "timeZone": "Asia/Kolkata",
+  "emailDomains": ["sample.edu", "students.sample.edu"],
+  "sample": true
+}
